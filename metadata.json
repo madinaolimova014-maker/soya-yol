@@ -1,0 +1,6 @@
+{
+  "name": "Soya Yo'l",
+  "description": "Toshkent uchun quyosh burchagi va soyalarga asoslangan eng salqin piyoda va velosiped marshrutlari xaritasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
