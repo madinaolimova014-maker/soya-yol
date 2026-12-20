@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soya Yo‘l — Taqdimot (Tahrirlanadigan PDF)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ui-bg: #0b1411;
+      --ui-panel: #111e1a;
+      --ui-border: rgba(255, 255, 255, 0.10);
+      --ui-text: #eef4f1;
+      --ui-muted: #95a8a0;
+
+      /* Active slide theme variables (default: Qorong'i + Zumrad) */
+      --slide-bg: #12201b;
+      --slide-card: rgba(255, 255, 255, 0.055);
+      --slide-card-border: rgba(255, 255, 255, 0.11);
+      --slide-text: #f3f7f5;
+      --slide-muted: #b6c6bf;
+      --slide-subtle: #7f948b;
+      --slide-divider: rgba(255, 255, 255, 0.11);
+      --accent: #34d399;
+      --accent-solid: #0d6e52;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --accent-on: #062119;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, select {
+      font-family: inherit;
+    }
+
+    /* App Shell */
+    .app {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Sleek Single-Row Top Toolbar */
+    .toolbar {
+      height: 60px;
+      padding: 0 20px;
+      background: var(--ui-panel);
+      border-bottom: 1px solid var(--ui-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-shrink: 0;
+      overflow-x: auto;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-family: "Manrope", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      white-space: nowrap;
+      margin-right: 6px;
+    }
+
+    .saved-dot {
+      font-size: 12px;
+      color: var(--ui-muted);
+      white-space: nowrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--ui-border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ui-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 150ms ease;
+    }
+
+    .seg-btn:hover {
+      color: #ffffff;
+    }
+
+    .seg-btn.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 4px;
+    }
+
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--ui-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ui-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 150ms ease;
+    }
+
+    .swatch-btn:hover {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .swatch-btn.active {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .swatch-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .action-btn {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--ui-border);
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 150ms ease;
+    }
+
+    .action-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .action-btn.primary {
+      background: var(--accent-solid);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .action-btn.primary:hover {
+      filter: brightness(1.1);
+    }
+
+    /* Main Workspace: Slim left thumbnail strip + LARGE center canvas */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .thumbs {
+      width: 176px;
+      flex-shrink: 0;
+      background: var(--ui-panel);
+      border-right: 1px solid var(--ui-border);
+      padding: 14px 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .thumb-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .thumb-card {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 9px;
+      border: 2px solid rgba(255, 255, 255, 0.10);
+      background: var(--slide-bg);
+      color: var(--slide-text);
+      padding: 9px 10px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+      transition: border-color 150ms ease, transform 150ms ease;
+    }
+
+    .thumb-card:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .thumb-card.active {
+      border-color: var(--accent);
+    }
+
+    .thumb-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.32;
+    }
+
+    .thumb-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .thumb-kicker {
+      font-size: 7.5px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+      margin-bottom: 3px;
+    }
+
+    .thumb-title {
+      font-family: "Manrope", sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .thumb-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ui-muted);
+      padding: 0 2px;
+    }
+
+    .thumb-actions {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .mini-icon-btn {
+      border: none;
+      background: transparent;
+      color: var(--ui-muted);
+      cursor: pointer;
+      padding: 1px 4px;
+      font-size: 11px;
+      border-radius: 4px;
+    }
+
+    .mini-icon-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .add-slide-btn {
+      margin-top: 4px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px dashed rgba(255, 255, 255, 0.25);
+      background: transparent;
+      color: var(--ui-text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .add-slide-btn:hover {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Stage */
+    .stage {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 32px;
+      gap: 14px;
+    }
+
+    .stage-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1120px;
+      font-size: 12px;
+      color: var(--ui-muted);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stage-hint-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* SLIDE CANVAS (Crisp 16:9, roomy readable typography!) */
+    .slide-frame {
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      border: 1px solid var(--slide-card-border);
+      background: var(--slide-bg);
+      color: var(--slide-text);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 44px 52px;
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      flex-shrink: 0;
+    }
+
+    .slide-kicker {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .slide-count {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--slide-subtle);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slide-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide-heading {
+      font-family: "Manrope", sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      color: var(--slide-text);
+      margin: 0 0 10px 0;
+    }
+
+    .slide-subtitle {
+      font-size: 15.5px;
+      font-weight: 400;
+      line-height: 1.58;
+      color: var(--slide-muted);
+      margin: 0;
+      max-width: 760px;
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--slide-divider);
+      padding-top: 14px;
+      margin-top: 20px;
+      font-size: 12.5px;
+      color: var(--slide-subtle);
+      flex-shrink: 0;
+    }
+
+    /* Inline contenteditable styling */
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 6px;
+      transition: background 140ms ease, box-shadow 140ms ease;
+    }
+
+    [contenteditable="true"]:hover {
+      background: rgba(128, 128, 128, 0.08);
+    }
+
+    [contenteditable="true"]:focus {
+      background: rgba(128, 128, 128, 0.11);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    /* Layout: Cover */
+    .slide-frame.layout-cover {
+      padding: 0;
+    }
+
+    .cover-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .cover-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(100deg, rgba(10, 22, 18, 0.93) 0%, rgba(10, 22, 18, 0.78) 46%, rgba(10, 22, 18, 0.14) 100%);
+    }
+
+    .theme-light .cover-scrim {
+      background: linear-gradient(100deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.85) 48%, rgba(255, 255, 255, 0.12) 100%);
+    }
+
+    .theme-warm .cover-scrim {
+      background: linear-gradient(100deg, rgba(247, 242, 234, 0.96) 0%, rgba(247, 242, 234, 0.84) 48%, rgba(247, 242, 234, 0.12) 100%);
+    }
+
+    .cover-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 46px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cover-title {
+      font-family: "Manrope", sans-serif;
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px 0;
+    }
+
+    .cover-sub {
+      font-size: 18px;
+      line-height: 1.62;
+      max-width: 540px;
+      color: var(--slide-muted);
+      margin: 0;
+    }
+
+    /* Layout: Story (HUGE 50/50 split photo!) */
+    .slide-frame.layout-story {
+      padding: 0;
+    }
+
+    .story-grid {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+
+    .story-left {
+      padding: 42px 44px 36px 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .story-text {
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--slide-muted);
+      white-space: pre-line;
+      margin: 18px 0;
+    }
+
+    .story-quote {
+      font-family: "Manrope", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--slide-text);
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--slide-card-border);
+    }
+
+    .story-photo-wrap {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: #1b2824;
+    }
+
+    .story-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Clean Numbered Grid (1. 2. 3. 4. — refined & airy!) */
+    .items-grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .items-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .items-grid.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .items-grid.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .item-card {
+      background: var(--slide-card);
+      border: 1px solid var(--slide-card-border);
+      border-radius: 16px;
+      padding: 22px 22px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .item-num {
+      font-family: "Manrope", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .item-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--slide-subtle);
+    }
+
+    .item-title {
+      font-family: "Manrope", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--slide-text);
+      margin: 0;
+    }
+
+    .item-desc {
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--slide-muted);
+      margin: 0;
+    }
+
+    .item-del {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      border: none;
+      background: transparent;
+      color: var(--slide-subtle);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      opacity: 0;
+      transition: opacity 150ms ease;
+    }
+
+    .item-card:hover .item-del {
+      opacity: 1;
+    }
+
+    .item-del:hover {
+      background: rgba(239, 68, 68, 0.16);
+      color: #ef4444;
+    }
+
+    /* Fullscreen Presenter */
+    .presenter {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: #070d0b;
+      display: none;
+      flex-direction: column;
+    }
+
+    .presenter.open {
+      display: flex;
+    }
+
+    .presenter-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .presenter-stage .slide-frame {
+      max-width: 1340px;
+      border-radius: 12px;
+    }
+
+    .presenter-bar {
+      height: 54px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #d3e0da;
+      font-size: 13px;
+    }
+
+    /* Print container for clean landscape PDF export */
+    .print-deck {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0;
+      }
+      html, body {
+        height: auto !important;
+        overflow: visible !important;
+        background: var(--slide-bg) !important;
+      }
+      .app, .presenter {
+        display: none !important;
+      }
+      .print-deck {
+        display: block !important;
+      }
+      .print-page {
+        width: 100vw;
+        height: 100vh;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+      }
+      .print-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .print-page .slide-frame {
+        max-width: none;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        flex-direction: column-reverse;
+      }
+      .thumbs {
+        width: 100%;
+        height: 118px;
+        flex-direction: row;
+        border-right: none;
+        border-top: 1px solid var(--ui-border);
+      }
+      .thumb-wrap {
+        width: 140px;
+        flex-shrink: 0;
+      }
+      .stage {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Compact Editor Bar -->
+    <header class="toolbar">
+      <div class="toolbar-group">
+        <span class="brand">Soya Yo‘l · Taqdimot</span>
+        <span class="saved-dot" id="saveStatus">Saqlandi</span>
+      </div>
+
+      <!-- Surface selector: Yorug' / Issiq / Qorong'i -->
+      <div class="toolbar-group">
+        <div class="segmented" aria-label="Slayd foni">
+          <button class="seg-btn" data-surface="light" type="button">Yorug‘</button>
+          <button class="seg-btn" data-surface="warm" type="button">Issiq</button>
+          <button class="seg-btn active" data-surface="dark" type="button">Qorong‘i</button>
+        </div>
+
+        <!-- Theme color swatches: Zumrad / Quyosh / Anhor / Tungi -->
+        <div class="swatches" aria-label="Asosiy rang">
+          <button class="swatch-btn active" data-accent="zumrad" type="button">
+            <span class="swatch-dot" style="background:#34d399"></span>Zumrad
+          </button>
+          <button class="swatch-btn" data-accent="quyosh" type="button">
+            <span class="swatch-dot" style="background:#f59e0b"></span>Quyosh
+          </button>
+          <button class="swatch-btn" data-accent="anhor" type="button">
+            <span class="swatch-dot" style="background:#38bdf8"></span>Anhor
+          </button>
+          <button class="swatch-btn" data-accent="tungi" type="button">
+            <span class="swatch-dot" style="background:#cbd5e1"></span>Tungi
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-group">
+        <button class="action-btn" id="btnReset" type="button" title="Asl matnlarni qaytarish">Qaytarish</button>
+        <button class="action-btn" id="btnPresent" type="button">Taqdim etish</button>
+        <button class="action-btn primary" id="btnPdf" type="button">PDF saqlash</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Slim Slide Thumbnails -->
+      <aside class="thumbs" id="thumbList"></aside>
+
+      <!-- Large Crystal-Clear Slide Stage -->
+      <main class="stage">
+        <div class="stage-hint">
+          <span>Matn ustiga bosib bevosita o‘zgartiring — fon va rang barcha slaydlarga bir vaqtda qo‘llanadi.</span>
+          <div class="stage-hint-tools">
+            <input type="file" id="imgInput" accept="image/*" style="display:none" />
+            <button class="action-btn" id="btnUploadImg" type="button" style="display:none;height:30px;font-size:11.5px;padding:0 10px;">Rasm almashtirish</button>
+            <button class="action-btn" id="btnAddItem" type="button" style="display:none;height:30px;font-size:11.5px;padding:0 10px;">+ Band qo‘shish</button>
+          </div>
+        </div>
+        <div id="canvasHost" style="width:100%;max-width:1120px;"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Fullscreen Presentation Overlay -->
+  <div class="presenter" id="presenter">
+    <div class="presenter-stage" id="presenterHost"></div>
+    <div class="presenter-bar">
+      <span id="presenterCount" style="font-variant-numeric:tabular-nums">1 / 7</span>
+      <div style="display:flex;gap:8px;">
+        <button class="action-btn" id="presPrev" type="button">Oldingi</button>
+        <button class="action-btn" id="presNext" type="button">Keyingi</button>
+        <button class="action-btn" id="presClose" type="button">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Print Deck for Crisp PDF Output -->
+  <div class="print-deck" id="printDeck"></div>
+
+  <script>
+    const STORAGE_KEY = 'soya_yol_standalone_pitch_v2';
+
+    const SURFACES = {
+      light: {
+        cls: 'theme-light',
+        '--slide-bg': '#ffffff',
+        '--slide-card': '#f3f5f2',
+        '--slide-card-border': '#dfe5dd',
+        '--slide-text': '#14201c',
+        '--slide-muted': '#475750',
+        '--slide-subtle': '#6d7c75',
+        '--slide-divider': '#e4e9e2',
+      },
+      warm: {
+        cls: 'theme-warm',
+        '--slide-bg': '#f6f1e9',
+        '--slide-card': '#ffffff',
+        '--slide-card-border': '#e2d9ca',
+        '--slide-text': '#1e1c18',
+        '--slide-muted': '#544e44',
+        '--slide-subtle': '#7c7366',
+        '--slide-divider': '#e2d9ca',
+      },
+      dark: {
+        cls: 'theme-dark',
+        '--slide-bg': '#111e1a',
+        '--slide-card': 'rgba(255,255,255,0.055)',
+        '--slide-card-border': 'rgba(255,255,255,0.12)',
+        '--slide-text': '#f3f7f5',
+        '--slide-muted': '#b8c8c1',
+        '--slide-subtle': '#80948b',
+        '--slide-divider': 'rgba(255,255,255,0.12)',
+      },
+    };
+
+    const ACCENTS = {
+      zumrad: {
+        light: '#0d6e52',
+        dark: '#34d399',
+        solid: '#0d6e52',
+        softLight: 'rgba(13,110,82,0.09)',
+        softDark: 'rgba(52,211,153,0.14)',
+      },
+      quyosh: {
+        light: '#b45309',
+        dark: '#fbbf24',
+        solid: '#b45309',
+        softLight: 'rgba(180,83,9,0.09)',
+        softDark: 'rgba(251,191,36,0.14)',
+      },
+      anhor: {
+        light: '#0369a1',
+        dark: '#38bdf8',
+        solid: '#0369a1',
+        softLight: 'rgba(3,105,161,0.09)',
+        softDark: 'rgba(56,189,248,0.14)',
+      },
+      tungi: {
+        light: '#273430',
+        dark: '#cbd5e1',
+        solid: '#273430',
+        softLight: 'rgba(39,52,48,0.08)',
+        softDark: 'rgba(203,213,225,0.12)',
+      },
+    };
+
+    function defaultSlides() {
+      return [
+        {
+          id: 's1',
+          layout: 'cover',
+          kicker: 'Demoday 2026',
+          title: 'Soya Yo‘l',
+          subtitle: 'Toshkentning yozgi jaziramasida quyosh burchagi va binolar soyasiga qarab eng salqin piyoda hamda velosiped yo‘lini ko‘rsatuvchi xarita.',
+          imageUrl: '/images/tashkent_cover.jpg',
+          footerLeft: 'Muallif: Madina Olimova',
+          footerRight: 'Toshkent markazi · Jonli demo',
+          items: [],
+        },
+        {
+          id: 's2',
+          layout: 'grid',
+          kicker: 'Loyiha tarixi',
+          title: 'G‘oya qanday boshlandi',
+          subtitle: 'Oddiy yozgi kuzatuvdan boshlab, quyosh geometriyasi bilan ishlaydigan jonli prototipga qadar.',
+          footerLeft: 'Soya Yo‘l',
+          footerRight: 'Tarixi',
+          items: [
+            { tag: 'Kuzatuv', title: 'Jazirama muammosi', desc: 'Toshkentda yozda harorat 40°C dan oshadi, lekin odatiy xaritalar faqat eng qisqa masofani ko‘rsatadi.' },
+            { tag: 'Izlanish', title: 'Quyosh burchagi', desc: 'Soat nechida yo‘lga chiqsangiz ham quyosh balandligi va binolarning soya tushishi aniq hisoblanadi.' },
+            { tag: 'Demoday', title: 'Ishlaydigan demo', desc: 'Vaqt slayderi, ikki marshrut solishtiruvi va salqin nuqtalar bilan birinchi versiya yaratildi.' },
+          ],
+        },
+        {
+          id: 's3',
+          layout: 'story',
+          kicker: 'Shaxsiy voqea',
+          title: 'Nimaga aynan bu saytni yasaganim',
+          subtitle: 'Bir kunlik issiq sayr hamma narsani o‘zgartirdi',
+          body: 'O‘tgan yoz soat 16:00 atrofida Tashkent City tomondan Amir Temur xiyobonigacha piyoda ketayotgan edim. Xarita meni eng qisqa, lekin ochiq va daraxtsiz ko‘chadan olib bordi. 20 daqiqada quyosh tikka tushib, qattiq isib ketdim.\n\nKeyin bilsam, atigi bir ko‘cha narida — Sailgoh va Anhor bo‘yida quyuq chinor soyasi va salqin shabada bor ekan. O‘shanda «Nega eng salqin yo‘lni ko‘rsatadigan xarita yo‘q?» degan savol tug‘ildi.',
+          quote: 'Ba’zan 3 daqiqa ko‘proq yurish — 5°C salqinroq yetib borish demakdir.',
+          imageUrl: '/images/tashkent_story.jpg',
+          footerLeft: 'Soya Yo‘l',
+          footerRight: 'Shaxsiy sabab',
+          items: [],
+        },
+        {
+          id: 's4',
+          layout: 'grid',
+          kicker: 'Yechimi',
+          title: 'Soya Yo‘l qanday yordam beradi',
+          subtitle: 'Yandex Go kabi tushunarli interfeys ichida quyosh harakati va shahar soyalarini birlashtiramiz.',
+          footerLeft: 'Soya Yo‘l',
+          footerRight: 'Yechim',
+          items: [
+            { tag: 'Vaqt va quyosh', title: 'Vaqt slayderi', desc: 'Istalgan soatni tanlang — quyosh botishi va bino soyalari bir zumda o‘zgaradi.' },
+            { tag: 'Solishtiruv', title: 'Ikki xil marshrut', desc: '«Eng tez yo‘l» va «Eng soyali yo‘l» yonma-yon: daqiqa, soya foizi va seziladigan harorat.' },
+            { tag: 'Qulaylik', title: 'Salqin nuqtalar', desc: 'Yo‘l ustidagi bog‘lar, favvoralar, ichimlik suvi bor kafelar va metro bekatlari.' },
+          ],
+        },
+        {
+          id: 's5',
+          layout: 'grid',
+          kicker: 'Qanday ishlaydi',
+          title: 'To‘rt oddiy qadamda eng salqin yo‘l',
+          subtitle: 'Foydalanuvchi faqat manzilni tanlaydi — qolgan barcha hisob-kitobni tizim o‘zi bajaradi.',
+          footerLeft: 'Soya Yo‘l',
+          footerRight: 'Ishlash jarayoni',
+          items: [
+            { tag: 'Manzil', title: 'A va B nuqta', desc: 'Qayerdan qayerga borishingizni va yurish turini belgilaysiz.' },
+            { tag: 'Quyosh', title: 'Soya hisobi', desc: 'Toshkent koordinatalari bo‘yicha quyosh yo‘nalishi va soya chiziladi.' },
+            { tag: 'Tahlil', title: 'Ko‘cha bahosi', desc: 'Har bir ko‘cha qismining soya foizi avtomatik aniqlanadi.' },
+            { tag: 'Natija', title: 'Salqin yo‘l', desc: 'Algoritm eng kam quyosh tushadigan qulay marshrutni chiqaradi.' },
+          ],
+        },
+        {
+          id: 's6',
+          layout: 'grid',
+          cols: 2,
+          kicker: 'Daromad modeli',
+          title: 'Loyiha qayerdan daromad olib keladi',
+          subtitle: 'Ilova oddiy foydalanuvchilar uchun bepul. Daromad biznes hamkorlar va tahlil xizmatlaridan keladi.',
+          footerLeft: 'Soya Yo‘l',
+          footerRight: 'Biznes model',
+          items: [
+            { tag: 'B2B hamkorlik', title: 'Kafelar va salqin nuqtalar', desc: 'Sovuq ichimlik, muzqaymoq va dam olish joylari xaritada «Salqin hamkor» sifatida belgilanadi.' },
+            { tag: 'Shahar tahlili', title: 'Urbanistika ma’lumotlari', desc: 'Eng issiq va daraxtsiz ko‘chalar xaritasi — daraxt ekish va soyabon o‘rnatish uchun.' },
+            { tag: 'Reklama', title: 'Mavsumiy brendlar', desc: 'Yozda suv brendlari, quyoshdan himoya vositalari va velosiped ijarasi promo-kodlari.' },
+            { tag: 'API xizmati', title: 'Yetkazib berish ilovalari', desc: 'Kuryer va taksi xizmatlari uchun soya qatlamini API orqali ulash.' },
+          ],
+        },
+        {
+          id: 's7',
+          layout: 'grid',
+          kicker: 'Keyingi qadamlar',
+          title: 'Toshkentdan boshlab barcha issiq shaharlarga',
+          subtitle: 'E’tiboringiz uchun katta rahmat! Savollaringizga javob berishga tayyorman.',
+          footerLeft: 'Soya Yo‘l · Demoday 2026',
+          footerRight: 'Rahmat!',
+          items: [
+            { tag: '1-oy', title: 'Google Maps va ob-havo', desc: 'To‘liq ko‘cha qidiruvi va jonli harorat hamda UV ko‘rsatkichini ulash.' },
+            { tag: '3-oy', title: 'Mobil ilova', desc: 'Foydalanuvchilar o‘zlari yangi salqin nuqta va daraxtzorlarni qo‘shadi.' },
+            { tag: '6-oy', title: 'Yangi shaharlar', desc: 'Samarqand, Buxoro va boshqa issiq shaharlarga kengaytirish.' },
+          ],
+        },
+      ];
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.slides) && parsed.slides.length) {
+            return {
+              surface: parsed.surface || 'dark',
+              accent: parsed.accent || 'zumrad',
+              slides: parsed.slides,
+            };
+          }
+        }
+      } catch (e) {}
+      return { surface: 'dark', accent: 'zumrad', slides: defaultSlides() };
+    }
+
+    let state = loadState();
+    let activeIdx = 0;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        document.getElementById('saveStatus').textContent = 'Saqlandi';
+      } catch (e) {
+        document.getElementById('saveStatus').textContent = 'Xotira to‘lgan';
+      }
+    }
+
+    function applyTheme() {
+      const s = SURFACES[state.surface] || SURFACES.dark;
+      const a = ACCENTS[state.accent] || ACCENTS.zumrad;
+      const isDark = state.surface === 'dark';
+      const root = document.documentElement;
+
+      Object.entries(s).forEach(([k, v]) => {
+        if (k.startsWith('--')) root.style.setProperty(k, v);
+      });
+      root.style.setProperty('--accent', isDark ? a.dark : a.light);
+      root.style.setProperty('--accent-solid', a.solid);
+      root.style.setProperty('--accent-soft', isDark ? a.softDark : a.softLight);
+
+      document.body.classList.remove('theme-light', 'theme-warm', 'theme-dark');
+      document.body.classList.add(s.cls);
+
+      document.querySelectorAll('[data-surface]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.surface === state.surface);
+      });
+      document.querySelectorAll('[data-accent]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.accent === state.accent);
+      });
+    }
+
+    function escHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderSlideMarkup(slide, idx, total, editable) {
+      const ed = editable ? 'contenteditable="true"' : '';
+      const countText = `${idx + 1} / ${total}`;
+
+      if (slide.layout === 'cover') {
+        return `
+          <div class="slide-frame layout-cover">
+            ${slide.imageUrl ? `<img class="cover-img" src="${escHtml(slide.imageUrl)}" alt="${escHtml(slide.title)}" />` : ''}
+            <div class="cover-scrim"></div>
+            <div class="cover-inner">
+              <div class="slide-kicker" ${ed} data-field="kicker">${escHtml(slide.kicker)}</div>
+              <div>
+                <h1 class="cover-title" ${ed} data-field="title">${escHtml(slide.title)}</h1>
+                <p class="cover-sub" ${ed} data-field="subtitle">${escHtml(slide.subtitle)}</p>
+              </div>
+              <div class="slide-footer" style="margin-top:0">
+                <span ${ed} data-field="footerLeft">${escHtml(slide.footerLeft || '')}</span>
+                <span ${ed} data-field="footerRight">${escHtml(slide.footerRight || '')}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (slide.layout === 'story') {
+        return `
+          <div class="slide-frame layout-story">
+            <div class="story-grid">
+              <div class="story-left">
+                <div>
+                  <div class="slide-header" style="margin-bottom:14px">
+                    <span class="slide-kicker" ${ed} data-field="kicker">${escHtml(slide.kicker)}</span>
+                    <span class="slide-count">${countText}</span>
+                  </div>
+                  <h2 class="slide-heading" style="font-size:28px" ${ed} data-field="title">${escHtml(slide.title)}</h2>
+                  <p class="slide-subtitle" style="font-size:14.5px;color:var(--accent);font-weight:500" ${ed} data-field="subtitle">${escHtml(slide.subtitle)}</p>
+                  <div class="story-text" ${ed} data-field="body">${escHtml(slide.body || '')}</div>
+                </div>
+                <div>
+                  <div class="story-quote" ${ed} data-field="quote">${escHtml(slide.quote || '')}</div>
+                  <div class="slide-footer" style="margin-top:16px">
+                    <span ${ed} data-field="footerLeft">${escHtml(slide.footerLeft || '')}</span>
+                    <span ${ed} data-field="footerRight">${escHtml(slide.footerRight || '')}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="story-photo-wrap">
+                ${slide.imageUrl ? `<img class="story-photo" src="${escHtml(slide.imageUrl)}" alt="${escHtml(slide.title)}" />` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const colsClass = slide.cols === 2 || slide.items.length === 2 ? 'cols-2' : slide.items.length >= 4 ? 'cols-4' : 'cols-3';
+      const itemsHtml = (slide.items || []).map((item, i) => `
+        <div class="item-card">
+          ${editable && slide.items.length > 1 ? `<button class="item-del" data-del-item="${i}" title="O‘chirish" type="button">×</button>` : ''}
+          <div class="item-top">
+            <span class="item-num">${i + 1}.</span>
+            <span class="item-tag" ${ed} data-item="${i}" data-subfield="tag">${escHtml(item.tag)}</span>
+          </div>
+          <h3 class="item-title" ${ed} data-item="${i}" data-subfield="title">${escHtml(item.title)}</h3>
+          <p class="item-desc" ${ed} data-item="${i}" data-subfield="desc">${escHtml(item.desc)}</p>
+        </div>
+      `).join('');
+
+      return `
+        <div class="slide-frame">
+          <div class="slide-header">
+            <span class="slide-kicker" ${ed} data-field="kicker">${escHtml(slide.kicker)}</span>
+            <span class="slide-count">${countText}</span>
+          </div>
+          <div class="slide-body">
+            <h2 class="slide-heading" ${ed} data-field="title">${escHtml(slide.title)}</h2>
+            <p class="slide-subtitle" ${ed} data-field="subtitle">${escHtml(slide.subtitle)}</p>
+            <div class="items-grid ${colsClass}">${itemsHtml}</div>
+          </div>
+          <div class="slide-footer">
+            <span ${ed} data-field="footerLeft">${escHtml(slide.footerLeft || '')}</span>
+            <span ${ed} data-field="footerRight">${escHtml(slide.footerRight || '')}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindEditableEvents(container, slide) {
+      container.querySelectorAll('[contenteditable="true"]').forEach((el) => {
+        el.addEventListener('input', () => {
+          document.getElementById('saveStatus').textContent = 'Saqlanmoqda...';
+          const field = el.dataset.field;
+          const itemIdx = el.dataset.item;
+          const subfield = el.dataset.subfield;
+          if (field) {
+            slide[field] = el.innerText;
+          } else if (itemIdx !== undefined && subfield) {
+            slide.items[Number(itemIdx)][subfield] = el.innerText;
+          }
+          saveState();
+          renderThumbs();
+        });
+      });
+
+      container.querySelectorAll('[data-del-item]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.delItem);
+          slide.items.splice(i, 1);
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderThumbs() {
+      const host = document.getElementById('thumbList');
+      host.innerHTML = state.slides.map((s, idx) => `
+        <div class="thumb-wrap">
+          <button class="thumb-card ${idx === activeIdx ? 'active' : ''}" data-select="${idx}" type="button">
+            ${s.imageUrl ? `<img class="thumb-bg-img" src="${escHtml(s.imageUrl)}" alt="" />` : ''}
+            <div class="thumb-content">
+              <div class="thumb-kicker">${idx + 1}. ${escHtml(s.kicker)}</div>
+              <div class="thumb-title">${escHtml(s.title)}</div>
+            </div>
+          </button>
+          <div class="thumb-meta">
+            <span>${idx + 1}-slayd</span>
+            <span class="thumb-actions">
+              <button class="mini-icon-btn" data-move="${idx}" data-dir="-1" title="Yuqoriga" type="button">↑</button>
+              <button class="mini-icon-btn" data-move="${idx}" data-dir="1" title="Pastga" type="button">↓</button>
+              ${state.slides.length > 1 ? `<button class="mini-icon-btn" data-del-slide="${idx}" title="O‘chirish" type="button">×</button>` : ''}
+            </span>
+          </div>
+        </div>
+      `).join('') + `<button class="add-slide-btn" id="btnAddSlide" type="button">+ Slayd qo‘shish</button>`;
+
+      host.querySelectorAll('[data-select]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeIdx = Number(btn.dataset.select);
+          renderAll();
+        });
+      });
+      host.querySelectorAll('[data-move]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.move);
+          const dir = Number(btn.dataset.dir);
+          const target = i + dir;
+          if (target < 0 || target >= state.slides.length) return;
+          const [moved] = state.slides.splice(i, 1);
+          state.slides.splice(target, 0, moved);
+          activeIdx = target;
+          saveState();
+          renderAll();
+        });
+      });
+      host.querySelectorAll('[data-del-slide]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.delSlide);
+          state.slides.splice(i, 1);
+          activeIdx = Math.max(0, Math.min(activeIdx, state.slides.length - 1));
+          saveState();
+          renderAll();
+        });
+      });
+      const addBtn = document.getElementById('btnAddSlide');
+      if (addBtn) {
+        addBtn.addEventListener('click', () => {
+          state.slides.push({
+            id: 's-' + Date.now(),
+            layout: 'grid',
+            kicker: 'Yangi bo‘lim',
+            title: 'Sarlavhani shu yerda yozing',
+            subtitle: 'Qisqa izoh yoki asosiy fikringizni kiritish uchun matn ustiga bosing.',
+            footerLeft: 'Soya Yo‘l',
+            footerRight: `${state.slides.length + 1}-slayd`,
+            items: [
+              { tag: 'Fikr', title: 'Birinchi band', desc: 'Tafsilotlarni shu yerga yozing.' },
+              { tag: 'Fikr', title: 'Ikkinchi band', desc: 'Yana bir muhim misol qo‘shing.' },
+            ],
+          });
+          activeIdx = state.slides.length - 1;
+          saveState();
+          renderAll();
+        });
+      }
+    }
+
+    function renderCanvas() {
+      const slide = state.slides[activeIdx];
+      const host = document.getElementById('canvasHost');
+      host.innerHTML = renderSlideMarkup(slide, activeIdx, state.slides.length, true);
+      bindEditableEvents(host, slide);
+
+      const uploadBtn = document.getElementById('btnUploadImg');
+      const addItemBtn = document.getElementById('btnAddItem');
+      uploadBtn.style.display = (slide.layout === 'cover' || slide.layout === 'story') ? 'inline-flex' : 'none';
+      addItemBtn.style.display = (slide.layout === 'grid' && slide.items.length < 4) ? 'inline-flex' : 'none';
+    }
+
+    function renderPrintDeck() {
+      const deck = document.getElementById('printDeck');
+      deck.innerHTML = state.slides
+        .map((s, idx) => `<div class="print-page">${renderSlideMarkup(s, idx, state.slides.length, false)}</div>`)
+        .join('');
+    }
+
+    function renderPresenter() {
+      const slide = state.slides[activeIdx];
+      document.getElementById('presenterHost').innerHTML = renderSlideMarkup(slide, activeIdx, state.slides.length, false);
+      document.getElementById('presenterCount').textContent = `${activeIdx + 1} / ${state.slides.length}`;
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderThumbs();
+      renderCanvas();
+      renderPrintDeck();
+      if (document.getElementById('presenter').classList.contains('open')) {
+        renderPresenter();
+      }
+    }
+
+    // Toolbar controls
+    document.querySelectorAll('[data-surface]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.surface = btn.dataset.surface;
+        saveState();
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('[data-accent]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.accent = btn.dataset.accent;
+        saveState();
+        renderAll();
+      });
+    });
+
+    document.getElementById('btnUploadImg').addEventListener('click', () => {
+      document.getElementById('imgInput').click();
+    });
+
+    document.getElementById('imgInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === 'string') {
+          state.slides[activeIdx].imageUrl = reader.result;
+          saveState();
+          renderAll();
+        }
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('btnAddItem').addEventListener('click', () => {
+      const slide = state.slides[activeIdx];
+      if (slide.items.length < 4) {
+        slide.items.push({ tag: 'Band', title: 'Yangi sarlavha', desc: 'Tafsilotni shu yerga yozing.' });
+        saveState();
+        renderAll();
+      }
+    });
+
+    document.getElementById('btnReset').addEventListener('click', () => {
+      state = { surface: 'dark', accent: 'zumrad', slides: defaultSlides() };
+      activeIdx = 0;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('btnPdf').addEventListener('click', () => {
+      renderPrintDeck();
+      window.print();
+    });
+
+    document.getElementById('btnPresent').addEventListener('click', () => {
+      document.getElementById('presenter').classList.add('open');
+      renderPresenter();
+    });
+
+    document.getElementById('presClose').addEventListener('click', () => {
+      document.getElementById('presenter').classList.remove('open');
+    });
+
+    document.getElementById('presPrev').addEventListener('click', () => {
+      if (activeIdx > 0) { activeIdx--; renderAll(); }
+    });
+
+    document.getElementById('presNext').addEventListener('click', () => {
+      if (activeIdx < state.slides.length - 1) { activeIdx++; renderAll(); }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      const isOpen = document.getElementById('presenter').classList.contains('open');
+      if (!isOpen) return;
+      if (e.key === 'Escape') document.getElementById('presenter').classList.remove('open');
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        if (activeIdx < state.slides.length - 1) { activeIdx++; renderAll(); }
+      }
+      if (e.key === 'ArrowLeft') {
+        if (activeIdx > 0) { activeIdx--; renderAll(); }
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

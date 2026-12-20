@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Trees } from 'lucide-react';
+import { ShieldCheck, Trees, User } from 'lucide-react';
+import { AdminPanel } from './components/AdminPanel';
+import { AuthModal } from './components/AuthModal';
 import { RoutePanel } from './components/RoutePanel';
 import { TashkentShadowMap } from './components/TashkentShadowMap';
 import { TimeSliderBar } from './components/TimeSliderBar';
@@ -10,10 +12,17 @@ import {
   MapNode,
 } from './data/tashkentData';
 import {
+  AuthSession,
+  trackCoolingSpotClick,
+  trackRouteChoice,
+  trackRouteSearch,
+} from './utils/authStore';
+import {
   TravelMode,
   computeAllShadows,
   computeRouteComparison,
   evaluateEdges,
+  getNodeById,
 } from './utils/routing';
 import { calculateSolarPosition } from './utils/solar';
 
@@ -42,6 +51,11 @@ export default function App() {
 
   const [mapPickMode, setMapPickMode] = useState<'none' | 'from' | 'to'>('none');
   const [selectedSpot, setSelectedSpot] = useState<CoolingSpot | null>(null);
+
+  // Auth session stays in React memory (never stores admin tokens in localStorage)
+  const [session, setSession] = useState<AuthSession | null>(null);
+  const [authModalOpen, setAuthModalOpen] = useState<boolean>(false);
+  const [adminOpen, setAdminOpen] = useState<boolean>(false);
 
   // Smooth daylight playback animation for Demoday showcase
   useEffect(() => {
@@ -76,6 +90,8 @@ export default function App() {
     [fromId, toId, evaluatedEdges, mode, solar]
   );
 
+  const currentRouteLabel = `${getNodeById(fromId)?.shortName || fromId} → ${getNodeById(toId)?.shortName || toId}`;
+
   const handleSwap = () => {
     setFromId(toId);
     setToId(fromId);
@@ -90,6 +106,7 @@ export default function App() {
     setActiveStepIndex(null);
     setSelectedSpot(null);
     setIsPlaying(false);
+    trackRouteSearch(preset.label, mode);
   };
 
   const handleToggleSpotType = (type: CoolingSpotType) => {
@@ -101,12 +118,14 @@ export default function App() {
       setFromId(node.id);
       setMapPickMode('none');
       setActiveStepIndex(null);
+      trackRouteSearch(`${node.shortName || node.name} → ${getNodeById(toId)?.shortName || toId}`, mode);
       return;
     }
     if (mapPickMode === 'to') {
       setToId(node.id);
       setMapPickMode('none');
       setActiveStepIndex(null);
+      trackRouteSearch(`${getNodeById(fromId)?.shortName || fromId} → ${node.shortName || node.name}`, mode);
       return;
     }
     // Natural quick-pick behavior: clicking a non-endpoint sets destination B
@@ -114,6 +133,7 @@ export default function App() {
       setToId(node.id);
       setActiveStepIndex(null);
       setSelectedSpot(null);
+      trackRouteSearch(`${getNodeById(fromId)?.shortName || fromId} → ${node.shortName || node.name}`, mode);
     }
   };
 
@@ -125,6 +145,7 @@ export default function App() {
     setSelectedRouteId('shaded');
     setActiveStepIndex(null);
     setSelectedSpot(null);
+    trackRouteSearch(`${getNodeById(fromId)?.shortName || fromId} → ${spot.name}`, mode);
   };
 
   const handleChangeTime = (minutes: number) => {
@@ -135,6 +156,17 @@ export default function App() {
   const handleStartNavigation = () => {
     setActiveStepIndex(0);
     setSelectedSpot(null);
+    trackRouteChoice(selectedRouteId, currentRouteLabel);
+  };
+
+  const handleSelectSpot = (spot: CoolingSpot | null) => {
+    setSelectedSpot(spot);
+    if (spot) trackCoolingSpotClick(spot.name);
+  };
+
+  const handleLogout = () => {
+    setSession(null);
+    setAdminOpen(false);
   };
 
   return (
@@ -147,9 +179,33 @@ export default function App() {
           </span>
           Soya Yo‘l
         </span>
-        <span className="text-xs font-medium text-[#5e6b66] whitespace-nowrap">
-          Toshkent markazi
-        </span>
+        {session?.role === 'admin' ? (
+          <button
+            type="button"
+            onClick={() => setAdminOpen(true)}
+            className="h-8 px-2.5 rounded-lg bg-[#0d6e52] text-xs font-semibold text-white inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+          >
+            <ShieldCheck className="w-3.5 h-3.5" />
+            Admin
+          </button>
+        ) : session?.role === 'customer' ? (
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="h-8 px-2.5 rounded-lg bg-[#f2f4f0] text-xs font-semibold text-[#14201c] whitespace-nowrap cursor-pointer"
+          >
+            {session.name} · Chiqish
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setAuthModalOpen(true)}
+            className="h-8 px-2.5 rounded-lg bg-[#f2f4f0] text-xs font-semibold text-[#14201c] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+          >
+            <User className="w-3.5 h-3.5 text-[#0d6e52]" />
+            Kirish
+          </button>
+        )}
       </header>
 
       {/* Route Planner & Shade Comparison Sidebar (Desktop) / Bottom Sheet (Mobile) */}
@@ -169,15 +225,23 @@ export default function App() {
         onChangeFrom={(id) => {
           setFromId(id);
           setActiveStepIndex(null);
+          trackRouteSearch(`${getNodeById(id)?.shortName || id} → ${getNodeById(toId)?.shortName || toId}`, mode);
         }}
         onChangeTo={(id) => {
           setToId(id);
           setActiveStepIndex(null);
+          trackRouteSearch(`${getNodeById(fromId)?.shortName || fromId} → ${getNodeById(id)?.shortName || id}`, mode);
         }}
         onSwap={handleSwap}
-        onChangeMode={setMode}
+        onChangeMode={(nextMode) => {
+          setMode(nextMode);
+          trackRouteSearch(currentRouteLabel, nextMode);
+        }}
         onSelectPreset={handleSelectPreset}
-        onSelectRouteId={setSelectedRouteId}
+        onSelectRouteId={(id) => {
+          setSelectedRouteId(id);
+          trackRouteChoice(id, currentRouteLabel);
+        }}
         onToggleMapPick={(target) =>
           setMapPickMode((prev) => (prev === target ? 'none' : target))
         }
@@ -187,6 +251,10 @@ export default function App() {
         onStartNavigation={handleStartNavigation}
         onStopNavigation={() => setActiveStepIndex(null)}
         onSelectStep={setActiveStepIndex}
+        session={session}
+        onOpenAuth={() => setAuthModalOpen(true)}
+        onOpenAdmin={() => setAdminOpen(true)}
+        onLogout={handleLogout}
       />
 
       {/* Full-Bleed Interactive Tashkent Solar Shadow Map Canvas */}
@@ -206,10 +274,13 @@ export default function App() {
           showShadeOverlay={showShadeOverlay}
           mapPickMode={mapPickMode}
           selectedSpot={selectedSpot}
-          onSelectSpot={setSelectedSpot}
+          onSelectSpot={handleSelectSpot}
           onSelectNodeFromMap={handleSelectNodeFromMap}
           onRouteToSpot={handleRouteToSpot}
-          onSelectRouteId={setSelectedRouteId}
+          onSelectRouteId={(id) => {
+            setSelectedRouteId(id);
+            trackRouteChoice(id, currentRouteLabel);
+          }}
         />
 
         {/* Floating Bottom Solar Time Slider & Sunset Bar */}
@@ -229,6 +300,28 @@ export default function App() {
           }}
         />
       </main>
+
+      {/* Kirish & Ro'yxatdan o'tish Modal */}
+      {authModalOpen && (
+        <AuthModal
+          onClose={() => setAuthModalOpen(false)}
+          onAuthenticated={(nextSession) => {
+            setSession(nextSession);
+            setAuthModalOpen(false);
+            if (nextSession.role === 'admin') {
+              setAdminOpen(true);
+            }
+          }}
+        />
+      )}
+
+      {/* Protected Admin Panel (strictly visible when signed in as admin) */}
+      {adminOpen && session?.role === 'admin' && (
+        <AdminPanel
+          onClose={() => setAdminOpen(false)}
+          onLogout={handleLogout}
+        />
+      )}
     </div>
   );
 }

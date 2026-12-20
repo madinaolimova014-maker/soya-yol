@@ -12,10 +12,13 @@ import {
   Layers,
   MapPin,
   Navigation,
+  ShieldCheck,
   Sun,
   TrainFront,
   Trees,
+  User,
 } from 'lucide-react';
+import { AuthSession } from '../utils/authStore';
 import {
   COOLING_SPOT_META,
   CoolingSpotType,
@@ -56,6 +59,10 @@ interface RoutePanelProps {
   onStartNavigation: () => void;
   onStopNavigation: () => void;
   onSelectStep: (idx: number) => void;
+  session: AuthSession | null;
+  onOpenAuth: () => void;
+  onOpenAdmin: () => void;
+  onLogout: () => void;
 }
 
 function shadeSourceLabel(source: 'daraxt' | 'bino' | 'aralash' | 'quyosh') {
@@ -110,6 +117,10 @@ export function RoutePanel({
   onStartNavigation,
   onStopNavigation,
   onSelectStep,
+  session,
+  onOpenAuth,
+  onOpenAdmin,
+  onLogout,
 }: RoutePanelProps) {
   const [mobileExpanded, setMobileExpanded] = useState(false);
 
@@ -165,9 +176,38 @@ export function RoutePanel({
           </span>
           Soya Yo‘l
         </a>
-        <div className="text-xs font-medium text-[#5e6b66] whitespace-nowrap shrink-0">
-          Toshkent markazi
-        </div>
+        {session?.role === 'admin' ? (
+          <button
+            type="button"
+            onClick={onOpenAdmin}
+            className="h-8 px-3 rounded-lg bg-[#0d6e52] hover:bg-[#09553f] text-xs font-semibold text-white inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <ShieldCheck className="w-3.5 h-3.5" />
+            Admin panel
+          </button>
+        ) : session?.role === 'customer' ? (
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="text-xs font-medium text-[#2f3f39] max-w-[96px] truncate">
+              {session.name}
+            </span>
+            <button
+              type="button"
+              onClick={onLogout}
+              className="h-8 px-2.5 rounded-lg bg-[#f2f4f0] hover:bg-[#e6eae4] text-xs font-medium text-[#4a5953] cursor-pointer whitespace-nowrap"
+            >
+              Chiqish
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={onOpenAuth}
+            className="h-8 px-3 rounded-lg bg-[#f2f4f0] hover:bg-[#e6f3ee] text-xs font-semibold text-[#14201c] hover:text-[#0d6e52] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <User className="w-3.5 h-3.5" />
+            Kirish
+          </button>
+        )}
       </div>
 
       {/* Main scrollable body */}
